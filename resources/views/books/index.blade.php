@@ -1,5 +1,5 @@
 <x-layout>
-    <!-- Conteúdo Principal -->
+  <!-- Conteúdo Principal -->
     <div class="container py-5">
         <!-- Cabeçalho -->
         <div class="d-flex justify-content-between align-items-center mb-4">
