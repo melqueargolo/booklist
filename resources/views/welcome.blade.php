@@ -22,7 +22,7 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item"><a class="nav-link active" href="{{ route('index') }}" >Início</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{  route('book.index') }}">Livros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{  route('books.index') }}">Livros</a></li>
                 </ul>
             </div>
         </div>
@@ -33,7 +33,7 @@
         <div class="container">
             <h1 class="display-4 fw-bold mb-3">Bem-vindo à Sua Biblioteca de Livros</h1>
             <p class="lead mb-4">Organize e gerencie sua coleção de livros com facilidade</p>
-            <a href="{{  route('book.index') }}" class="btn btn-light btn-lg px-5 fw-semibold">Navegar pela Coleção</a>
+            <a href="{{  route('books.index') }}" class="btn btn-light btn-lg px-5 fw-semibold">Navegar pela Coleção</a>
         </div>
     </div>
 
