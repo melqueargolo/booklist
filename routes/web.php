@@ -1,37 +1,15 @@
 <?php
 
+use App\Http\Controllers\BookController;
+use App\Http\Controllers\HomeController;
 use App\Models\Book;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    $books = Book::all();
+Route::get('/', [HomeController::class, 'index'])->name('index');
 
-    
-    return view('index', [
-        'books' =>  $books,
-    ]);
+Route::get('/livros', [BookController::class, 'index'])->name('books.index');
 
-})->name('index');
-
-Route::get('/livros', function () {
-    $books = Book::all();
-
-
-    return view('books.index', [
-        'books' =>  $books,
-    ]);
-})->name('books.index');
-
-Route::get('/livros/{id}', function ($id) {
-   
-       $book = Book::findOrFail($id);
-    
-
-
-    return view('books.show', [
-        'book' => $book,
-    ]);
-})->name('books.show');
+Route::get('/livros/{book}', [BookController::class, 'show'])->name('books.show'); //usar o nome no lugar do id 'route model binding'
 
 // meusite.com.br/aempresa
 // meusite.com.br/servicos
