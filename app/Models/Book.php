@@ -12,8 +12,12 @@ class Book extends Model
     protected $fillable = [
         'title',
         'author',
-        'genre',
+        'genre_id',
         'published_year',
         'description',
     ];
+    public function genre()
+    {
+        return $this->belongsTo(Genre::class); // um livro pertence a um gênero
+    }
 }

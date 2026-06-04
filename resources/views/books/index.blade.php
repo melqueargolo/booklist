@@ -32,7 +32,7 @@
                                 <div class="fw-medium">{{ $book['title'] }}</div>
                             </td>
                             <td>{{ $book['author'] }}</td>
-                            <td><span class="badge bg-primary bg-opacity-10 text-primary">{{ $book['genre'] }}</span></td>
+                            <td><span class="badge bg-primary bg-opacity-10 text-primary">{{ $book->genre->name }}</span></td>
                             <td class="text-muted">{{ $book['published_year'] }}</td>
                             <td>
                                 <a href="{{ route('books.show', $book['id']) }}" class="btn btn-sm btn-outline-primary me-1">Ver</a>

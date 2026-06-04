@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Book;
+use App\Models\Genre;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -20,12 +21,9 @@ class BookFactory extends Factory
         return [
             'title' => fake()->sentence(3),
             'author' => fake()->name(),
-            'genre' => fake()->randomElement([
-                'Ficção',
-                'Romance',
-                'Terror',
-                'Tecnologia'
-            ]),
+
+            'genre_id' => Genre::inRandomOrder()->first()->id,
+
             'published_year' => fake()->year(),
         ];
     }
