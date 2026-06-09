@@ -13,7 +13,7 @@ class BookController extends Controller
         //lazy loading, ou seja, quando eu quero exibir o nome do gênero de cada livro, ele faz uma query para cada livro para buscar o nome do gênero, com o eager loading ele já carrega os gêneros junto com os livros, evitando esse problema
 
         //eager loading para evitar o problema de N+1 queries, ou seja, quando eu quero exibir o nome do gênero de cada livro, ele faz uma query para cada livro para buscar o nome do gênero, com o eager loading ele já carrega os gêneros junto com os livros, evitando esse problema
-        $books = Book::with('genre')->paginate(5);
+        $books = Book::with('genre')->orderBy('title')->paginate(5);
 
         return view('books.index', [
             'books' =>  $books,
@@ -26,7 +26,7 @@ class BookController extends Controller
         //com o route model binding, não preciso mais disso, o proprio laravel já faz isso pra mim, basta colocar o nome do parametro igual ao nome da variável que eu quero receber, e o tipo da variável como o modelo que eu quero receber, ai ele já faz a busca no banco de dados e me retorna o livro correspondente ao id que eu passei na url, se não encontrar ele já retorna um erro 404 automaticamente
 
         $book->loadMissing('genre'); // para garantir que o gênero esteja carregado, caso contrário, se eu tentar acessar $book->genre->name e o gênero não estiver carregado, vai dar um erro de propriedade indefinida, com o loadMissing ele só carrega o gênero se ele ainda não estiver carregado, evitando fazer uma query desnecessária caso o gênero já esteja carregado    
-        
+
         return view('books.show', [
             'book' => $book,
         ]);
@@ -39,5 +39,20 @@ class BookController extends Controller
         return view('books.create', [
             'genres' => $genres,
         ]);
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required',
+            'author' => 'required',
+            'genre_id' => 'required|exists:genres,id',
+            'published_year' => 'required',
+            'description' => 'nullable',
+        ]);
+
+        Book::create($validated);
+
+        return redirect()->route('books.index');
     }
 }
