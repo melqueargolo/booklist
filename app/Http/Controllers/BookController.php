@@ -49,7 +49,12 @@ class BookController extends Controller
             'genre_id' => 'required|exists:genres,id',
             'published_year' => 'required',
             'description' => 'nullable',
+            'cover' => 'required|image|max:2048', // validação para a capa do livro, permitindo apenas arquivos de imagem e limitando o tamanho máximo para 2MB
         ]);
+
+        if ($request->hasFile('cover') && $request->file('cover')->isValid()) { // verifica se o arquivo foi enviado e é válido
+            $validated['cover'] = $request->file('cover')->store(); // armazena a imagem na pasta 'covers' dentro do diretório de armazenamento público e salva o caminho no banco de dados
+        }
 
         Book::create($validated);
 
