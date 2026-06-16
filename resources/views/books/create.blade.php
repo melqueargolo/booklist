@@ -73,7 +73,7 @@
                             <!-- Descrição -->
                             <div class="mb-3">
                                 <label for="description" class="form-label">Descrição</label>
-                                <textarea class="form-control" id="description" name="description" rows="5" placeholder="Digite a descrição do livro...">{{ old('published_year') }}</textarea>
+                                <textarea class="form-control" id="description" name="description" rows="5" placeholder="Digite a descrição do livro...">{{ old('description') }}</textarea>
                             </div>
 
                             <!-- Botões -->

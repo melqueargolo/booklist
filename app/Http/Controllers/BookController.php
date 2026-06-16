@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Book;
 use App\Models\Genre;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class BookController extends Controller
 {
@@ -49,7 +50,7 @@ class BookController extends Controller
             'genre_id' => 'required|exists:genres,id',
             'published_year' => 'required',
             'description' => 'nullable',
-            'cover' => 'required|image|max:2048', // validação para a capa do livro, permitindo apenas arquivos de imagem e limitando o tamanho máximo para 2MB
+            'cover' => 'required|image', // validação para a capa do livro, permitindo apenas arquivos de imagem e limitando o tamanho máximo para 2MB
         ]);
 
         if ($request->hasFile('cover') && $request->file('cover')->isValid()) { // verifica se o arquivo foi enviado e é válido
@@ -58,6 +59,50 @@ class BookController extends Controller
 
         Book::create($validated);
 
-        return redirect()->route('books.index');
+        return redirect()->route('books.index')->with('success', 'Livro adicionado com sucesso!');
+    }
+
+    public function edit(Book $book)
+    {
+        $genres = Genre::all();
+
+        return view('books.edit', [
+            'book' => $book,
+            'genres' => $genres,
+        ]);
+    }
+
+    public function update(Book $book, Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required',
+            'author' => 'required',
+            'genre_id' => 'required|exists:genres,id',
+            'published_year' => 'required',
+            'description' => 'nullable',
+            'cover' => 'image|nullable', // validação para a capa do livro, permitindo apenas arquivos de imagem e limitando o tamanho máximo para 2MB, agora a capa é opcional no update, ou seja, o usuário pode escolher não enviar uma nova capa e manter a capa atual
+        ]);
+
+        if ($request->hasFile('cover') && $request->file('cover')->isValid()) {
+            if ($book->cover) {
+                Storage::delete($book->cover);
+            }
+            $validated['cover'] = $request->file('cover')->store();
+        }
+
+        $book->update($validated);
+
+        return redirect()->route('books.index')->with('success', 'Livro editado com sucesso!');
+    }
+
+    public function destroy(Book $book)
+    {
+        // if ($book->cover) {
+        //     Storage::delete($book->cover);
+        // }
+
+        $book->delete();
+
+        return redirect()->route('books.index')->with('success', 'Livro deletado com sucesso!');
     }
 }
